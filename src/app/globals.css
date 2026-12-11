@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ivory text-maroon-900 font-sans antialiased;
+    background-image: radial-gradient(circle at 1px 1px, rgba(184, 149, 74, 0.12) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  h1, h2, h3 { @apply font-serif; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-gold-500; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-gold-300/60 bg-ivory-50 shadow-sm; }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-maroon text-ivory-50 hover:bg-maroon-800; }
+  .btn-outline { @apply btn border border-maroon text-maroon hover:bg-maroon hover:text-ivory-50; }
+  .btn-ghost { @apply btn text-maroon hover:bg-gold-300/30; }
+  .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+  .btn-sm { @apply min-h-[36px] px-4 py-1.5 text-xs; }
+  .input {
+    @apply min-h-[44px] w-full rounded-xl border border-gold-300 bg-white px-3.5 py-2 text-base text-maroon-900 placeholder:text-maroon-900/40;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-maroon-800; }
+  .hint { @apply mt-1 text-xs text-maroon-900/60; }
+  .divider-ornament { @apply mx-auto my-4 flex items-center justify-center gap-3 text-gold-500; }
+  .divider-ornament::before, .divider-ornament::after { content: ""; @apply h-px w-16 bg-gold-300; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
